@@ -1,0 +1,500 @@
+/* ===== VARIABLES ===== */
+:root {
+  --pink: #FFC0CB;
+  --green: #8B9A46;
+  --cream: #FFF8E1;
+  --black: #000000;
+  --white: #FFFFFF;
+  --yellow: #FFD700;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--pink);
+  color: var(--black);
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .flex-col {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+/* ===== STAR DECORATIONS ===== */
+
+/* Main star in hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  width: 50px;
+  height: 50px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  opacity: 0.8;
+  transform: rotate(15deg);
+  z-index: 10;
+}
+
+/* Top Pick Star */
+.top-pick i {
+  display: none;
+}
+
+.top-pick::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Floating stars background */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 20%),
+    radial-gradient(circle at 80% 70%, rgba(255,215,0,0.1) 0%, transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(255,215,0,0.05) 0%, transparent 30%);
+}
+
+/* Optional: Add animated floating stars */
+@keyframes floatStar {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+  50% { transform: translateY(-5px) rotate(10deg); opacity: 0.8; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.5; }
+}
+
+.star-1 {
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  animation: floatStar 4s ease-in-out infinite;
+}
+
+.star-2 {
+  position: absolute;
+  bottom: 20%;
+  left: 15%;
+  width: 15px;
+  height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  animation: floatStar 6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background-color: var(--pink);
+  border-bottom: 2px solid #ffb6c1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+}
+
+.logo {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.nav a {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--black);
+  margin: 0 1rem;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: var(--green);
+}
+
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--green);
+  color: var(--white);
+  font-size: 0.75rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background-color: var(--green);
+  padding: 5rem 0;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--black);
+}
+
+.hero p {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  color: var(--black);
+  max-width: 600px;
+}
+
+.btn-primary {
+  background-color: var(--black);
+  color: var(--white);
+  padding: 1rem 2.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #333;
+  transform: scale(1.05);
+  box-shadow: var(--shadow);
+}
+
+.hero-images {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ice-cream-card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.ice-cream-card.offset {
+  margin-top: -2rem;
+}
+
+.ice-cream-card img {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  background-color: var(--pink);
+  padding: 1rem 0;
+}
+
+.pattern {
+  text-align: center;
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: scroll 20s linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ===== STORY ===== */
+.story {
+  background-color: var(--cream);
+  padding: 5rem 0;
+  text-align: center;
+  position: relative;
+}
+
+.story::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 30px;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  opacity: 0.6;
+  transform: rotate(-20deg);
+}
+
+.story h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: var(--black);
+}
+
+.story p {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.125rem;
+  color: #555;
+}
+
+/* ===== SHOP ===== */
+.shop {
+  padding: 5rem 0;
+  position: relative;
+}
+
+.shop::before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  right: 10%;
+  width: 25px;
+  height: 25px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  opacity: 0.5;
+  transform: rotate(30deg);
+}
+
+.shop h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  color: var(--black);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.product-card {
+  background: var(--white);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.top-pick {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--pink);
+  color: var(--black);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.product-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+}
+
+.product-info p {
+  color: #666;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 1rem 0;
+  color: var(--black);
+}
+
+.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.quantity-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-btn:hover {
+  background: #e0e0e0;
+}
+
+.quantity-display {
+  min-width: 30px;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.add-to-cart {
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+  background: #333;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 4rem 0 2rem;
+  text-align: center;
+  position: relative;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  left: 15%;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD700' d='M12 2l3.09 6.26L22 9.27l-5 4.87-.69 6.91L12 18.5l-4.31 2.56-.69-6.91-5-4.87 6.91-1.01z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: contain;
+  opacity: 0.6;
+  transform: rotate(-10deg);
+}
+
+footer .logo {
+  font-size: 1.875rem;
+  color: var(--green);
+  margin-bottom: 1rem;
+}
+
+footer p {
+  margin: 0.5rem 0;
+  color: #aaa;
+}
+
+.copyright {
+  margin-top: 2rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-images {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

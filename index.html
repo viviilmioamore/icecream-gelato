@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GELATO • Handcrafted Ice Cream</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">gelato</div>
+      <nav class="nav">
+        <a href="#shop">SHOP</a>
+        <a href="#story">OUR STORY</a>
+        <a href="#contact">CONTACT US</a>
+      </nav>
+      <div class="cart-icon" id="cartIcon">
+        <i data-lucide="shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container flex-col lg:flex-row">
+      <div class="hero-text">
+        <h1>DISCOVER NEW TASTES</h1>
+        <p>Handcrafted gelato blends for sweet moments at home or on the go.</p>
+        <a href="#shop" class="btn-primary">SHOP ALL FLAVORS</a>
+      </div>
+      <div class="hero-images">
+        <div class="ice-cream-card"><img src="img/7.png" alt="Vanilla"></div>
+        <div class="ice-cream-card offset"><img src="img/8.png" alt="Chocolate"></div>
+        <div class="ice-cream-card"><img src="img/9.png" alt="Strawberry"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="container">
+      <div class="pattern">
+        <span>VANILLA</span> • <span>CHOCOLATE</span> • <span>STRAWBERRY</span> • <span>PASSION</span> • <span>COSINESS</span> • <span>INTENSITY</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="story" class="story">
+    <div class="container">
+      <h2>OUR STORY</h2>
+      <p>In the sun-drenched hills of Sicily, our founder Lucia began churning gelato in her nonna’s kitchen using only seasonal fruits, fresh milk, and a pinch of magic. Today, we honor that tradition—every batch is made in small quantities, never frozen for more than 48 hours, and always with love.</p>
+      <p>We believe ice cream isn’t just dessert—it’s a moment of joy, shared under summer skies or cozy winter nights.</p>
+    </div>
+  </section>
+
+  <section id="shop" class="shop">
+    <div class="container">
+      <h2>FLAVORS</h2>
+      <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="logo">gelato</div>
+      <p>Premium artisanal gelato crafted with love since 2020</p>
+      <p>📍 Palermo, Italy • 📧 hello@gelato.com</p>
+      <p class="copyright">© 2025 GELATO. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
